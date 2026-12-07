@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fifa09-recomp - Play FIFA 09 on Your Windows PC</title>
+<meta name="description" content="fifa09-recomp is a FIFA 09 PC port based on the Xbox 360 version. Download it on Windows, set up your controller, and play the console edition of FIFA 09 on your computer.">
+<meta name="keywords" content="fifa09-recomp, FIFA 09 PC, FIFA 09 Xbox 360 port, FIFA 09 download, play FIFA 09 on PC, football game PC, FIFA 09 Windows">
+<meta name="author" content="fifa09-recomp">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/hackerbentre/fifa09-recomp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="fifa09-recomp - Play FIFA 09 on Your Windows PC">
+<meta property="og:description" content="A FIFA 09 PC port based on the Xbox 360 version. Download it, set it up on Windows, and play the console edition on your computer.">
+<meta property="og:url" content="https://github.com/hackerbentre/fifa09-recomp">
+<meta property="og:site_name" content="fifa09-recomp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="fifa09-recomp - Play FIFA 09 on Your Windows PC">
+<meta name="twitter:description" content="A FIFA 09 PC port based on the Xbox 360 version. Download it, set it up on Windows, and play the console edition on your computer.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "fifa09-recomp",
+  "operatingSystem": "Windows",
+  "applicationCategory": "GameApplication",
+  "description": "FIFA 09 PC Port based on Xbox 360 Version.",
+  "url": "https://github.com/hackerbentre/fifa09-recomp",
+  "downloadUrl": "https://github.com/hackerbentre/fifa09-recomp/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6fa;
+    background-image: radial-gradient(circle at 12% 0%, #e3ecff 0%, rgba(244,246,250,0) 55%);
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 22px 70px;
+  }
+  header.hero {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 38px 30px 34px;
+    box-shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+    border: 1px solid #e6eaf2;
+    margin-bottom: 34px;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 4.6vw, 2.6rem);
+    line-height: 1.25;
+    margin: 0 0 14px;
+    letter-spacing: -0.5px;
+    color: #101828;
+  }
+  .tagline {
+    font-size: clamp(1rem, 2.4vw, 1.12rem);
+    color: #4b5563;
+    margin: 0 auto 26px;
+    max-width: 620px;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.02rem;
+    padding: 16px 34px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(220, 38, 38, 0.34);
+  }
+  .btn.alt {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+  }
+  .btn.alt:hover, .btn.alt:focus {
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.34);
+  }
+  section.card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 28px 30px;
+    margin-bottom: 26px;
+    border: 1px solid #e6eaf2;
+    box-shadow: 0 4px 14px rgba(31, 41, 55, 0.05);
+  }
+  h2 {
+    font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+    margin: 0 0 16px;
+    color: #101828;
+    line-height: 1.3;
+  }
+  h3 {
+    font-size: 1.06rem;
+    margin: 24px 0 8px;
+    color: #111827;
+  }
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  li:last-child { margin-bottom: 0; }
+  .note {
+    background: #fff8ec;
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 18px 0 0;
+    font-size: 0.97rem;
+  }
+  .download-box {
+    background: #eef4ff;
+    border: 1px solid #d5e2ff;
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .download-box p { margin-bottom: 20px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.97rem;
+    margin-top: 8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e9edf5;
+    vertical-align: top;
+  }
+  th {
+    background: #f7f9fd;
+    font-weight: 700;
+    color: #111827;
+  }
+  tr:last-child td { border-bottom: none; }
+  footer {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.93rem;
+    padding-top: 12px;
+  }
+  footer a { color: #2563eb; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    .wrap { padding: 24px 14px 50px; }
+    header.hero { padding: 30px 20px 28px; border-radius: 18px; }
+    section.card { padding: 22px 20px; border-radius: 15px; }
+    .btn { display: block; padding: 15px 20px; }
+    body { font-size: 16px; }
+    th, td { padding: 10px 10px; font-size: 0.93rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>⚽ fifa09-recomp - Play FIFA 09 on Your PC</h1>
+    <p class="tagline">The Xbox 360 edition of FIFA 09, reworked to run on a normal Windows computer. Download it, set it up, and play.</p>
+    <a class="btn" href="https://github.com/hackerbentre/fifa09-recomp/releases">Visit this link to download the application</a>
+  </header>
+
+  <section class="card">
+    <h2>🌍 What Is fifa09-recomp?</h2>
+    <p>fifa09-recomp is a PC port of FIFA 09 built on top of the original Xbox 360 version of the game. In plain terms: the console edition you remember — the crowd noise, the pitch, the commentary, the way the ball moves — has been adapted so it runs on a Windows computer instead of a console.</p>
+    <p>You do not need a programming background, a special setup, or a spare console to use it. You install it the same way you install any other program on your PC, and you play it like any other football game. If you have ever copied a folder to your desktop, you already know everything you need to know.</p>
+    <p>This page walks you through the whole process one step at a time: getting the files, opening the game for the first time, hooking up a controller, and fixing the handful of small issues that new players run into most often.</p>
+  </section>
+
+  <section class="card">
+    <h2>⭐ What You Get</h2>
+    <p>The project keeps the console version of FIFA 09 intact and focuses on making it behave properly on desktop hardware. Here is what you can expect once everything is running:</p>
+    <ul>
+      <li><strong>Console-authentic gameplay.</strong> The Xbox 360 build of FIFA 09 is the reference point, so the pace, the passing weight, and the shooting mechanics feel like the version played on a television in 2008.</li>
+      <li><strong>Full club and league line-ups.</strong> The complete roster of teams, leagues, and tournaments from the original release, ready for quick matches or a full season.</li>
+      <li><strong>Keyboard and gamepad support.</strong> Play with a controller for the intended feel, or use the keyboard if you prefer to keep things simple.</li>
+      <li><strong>High-definition rendering.</strong> The game runs at modern widescreen resolutions rather than being locked to an old television format.</li>
+      <li><strong>Career and tournament modes.</strong> Manage a club across a season, chase silverware, or jump straight into a one-off match.</li>
+      <li><strong>Ongoing updates.</strong> The project is published in numbered releases, so improvements and fixes arrive over time.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>💻 Before You Begin</h2>
+    <p>Take two minutes to check your computer against the list below. If your machine matches, you are ready to go. Nothing here is unusual for a game of this age, and most computers built in the last several years will clear it comfortably.</p>
+    <table>
+      <tr>
+        <th>Requirement</th>
+        <th>What You Need</th>
+      </tr>
+      <tr>
+        <td>Operating system</td>
+        <td>Windows 10 or Windows 11, 64-bit</td>
+      </tr>
+      <tr>
+        <td>Processor</td>
+        <td>A modern dual-core processor or better</td>
+      </tr>
+      <tr>
+        <td>Memory</td>
+        <td>4 GB of RAM minimum, 8 GB recommended</td>
+      </tr>
+      <tr>
+        <td>Graphics</td>
+        <td>A graphics card with at least 1 GB of video memory</td>
+      </tr>
+      <tr>
+        <td>Storage</td>
+        <td>Roughly 8 GB of free space</td>
+      </tr>
+      <tr>
+        <td>Extras</td>
+        <td>A gamepad is optional but strongly recommended</td>
+      </tr>
+    </table>
+    <p>If you are unsure about your graphics card or processor, open the Start menu, type "System Information", and press Enter. The window that opens lists your processor and memory in plain language at the top. For the graphics card, open the Start menu, type "Device Manager", and expand the entry labelled "Display adapters".</p>
+  </section>
+
+  <section class="card">
+    <h2>⬇️ Download and Setup</h2>
+    <p>The project is distributed through its official release page on GitHub. All available versions live in one place, with the newest one listed first. Open the page using the button below.</p>
+    <div class="download-box">
+      <p>Open the release page, then follow the instructions shown on it to get the files for your computer.</p>
+      <a class="btn alt" href="https://github.com/hackerbentre/fifa09-recomp/releases">Visit this link to download the application</a>
+    </div>
+    <p>Once the files are on your computer, put them somewhere easy to find — a folder on your desktop or a folder named for the game inside your Documents directory both work well. Avoid burying it in a temporary folder, because the game needs its surrounding files to be in the same place every time it starts.</p>
+    <h3>Getting it running the first time</h3>
+    <ol>
+      <li>Create a new folder and give it a clear name, such as "FIFA 09".</li>
+      <li>Place the downloaded files inside that folder.</li>
+      <li>Open the folder and look for the main application file — the one with the game's name and icon.</li>
+      <li>Double-click it to start the game for the first time.</li>
+      <li>If Windows shows a blue security prompt asking whether you want to run the file, choose the option that lets it run.</li>
+      <li>Wait while the game opens. The first launch can take longer than later ones while it prepares its settings.</li>
+    </ol>
+    <div class="note">
+      Keep the folder in the same location after you have played once. Moving the game folder later can confuse its saved settings, so pick a permanent home for it before you start.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🎮 First Launch and Controls</h2>
+    <p>When the game opens, take a minute to set up how you want to play before jumping into a match. These small steps pay off immediately and save you from restarting a game in the middle of a pass.</p>
+    <h3>Setting up a controller</h3>
+    <p>Plug your gamepad into a USB port before you start the game, not after. Windows will recognise most common controllers automatically, and the game will pick them up on launch. If your controller is wireless, connect it first and wait for the light to stop blinking before opening the game.</p>
+    <h3>Setting up the keyboard</h3>
+    <p>If you are playing with a keyboard, open the controls menu once you reach the main screen and spend a few minutes mapping the buttons to keys that feel natural under your fingers. Passing, shooting, and sprinting are the three you will use most, so place them close together.</p>
+    <h3>Choosing your display settings</h3>
+    <p>Go into the video or display options and select the resolution that matches your monitor. If you see black bars on either side of the screen, your resolution does not match — change it to match your screen's own resolution, and the picture will fill the display properly.</p>
+    <h3>Your first match</h3>
+    <p>Start with a friendly match against a mid-table team so you can get a feel for the controls without pressure. Once you are comfortable with passing and shooting, move to a career or tournament mode and start playing properly.</p>
+  </section>
+
+  <section class="card">
+    <h2>💡 Tips for the Best Experience</h2>
+    <ul>
+      <li><strong>Close background programs.</strong> Web browsers and other heavy applications steal resources. Closing them before you play keeps the game smooth.</li>
+      <li><strong>Play in fullscreen mode.</strong> Fullscreen looks sharper and runs better than a window on most computers.</li>
+      <li><strong>Update your graphics driver once.</strong> Open the website of your graphics card manufacturer and install the latest driver for your model. This single step clears up a surprising number of visual glitches.</li>
+      <li><strong>Give the game permission to save.</strong> Keep the game folder somewhere your user account can write to, such as your Documents or Desktop, so it can store your settings and progress.</li>
+      <li><strong>Use a wired connection if you can.</strong> A cable is more reliable than wireless for a gamepad and avoids the occasional dropped input.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>🔧 Troubleshooting</h2>
+    <h3>The game does not open when I double-click it</h3>
+    <p>Windows sometimes blocks downloaded programs the first time. Right-click the application file and check the properties panel for an "Unblock" option, then try again. Also confirm that you extracted or copied every file from the download into the same folder — a missing file will stop the game from starting.</p>
+    <h3>The screen is tiny, or has black bars</h3>
+    <p>Open the display options inside the game and set the resolution to match your monitor exactly. If you are on a laptop with a high-resolution screen, try a slightly lower resolution if the picture looks stretched.</p>
+    <h3>My controller is not detected</h3>
+    <p>Close the game, unplug the controller, plug it into a different USB port, wait a few seconds, and start the game again. Testing the controller in another program first will tell you whether the issue is the controller or the game.</p>
+    <h3>The game stutters or drops frames</h3>
+    <p>Lower the graphics settings one step at a time until the motion feels smooth. Turning off background programs and switching to fullscreen usually helps more than anything else.</p>
+    <h3>I need a fresh start</h3>
+    <p>Delete the game's settings or save folder from your user directory, then launch the game again. It will rebuild your configuration from scratch as though you had just downloaded it.</p>
+  </section>
+
+  <section class="card">
+    <h2>❓ Frequently Asked Questions</h2>
+    <h3>Do I need to own a console to use this?</h3>
+    <p>No. The project is a PC port built from the Xbox 360 version of FIFA 09, and it runs directly on your Windows computer.</p>
+    <h3>Is it complicated to install?</h3>
+    <p>No. If you can download a file and double-click it, you can get the game running. The steps above cover everything.</p>
+    <h3>Can I play with a friend?</h3>
+    <p>Yes. Two controllers plugged into the same computer will let you play local matches together.</p>
+    <h3>Will it work on an older laptop?</h3>
+    <p>It depends on the hardware. Compare your machine against the requirements above. If your computer is close but not quite there, try lowering the graphics settings before giving up on it.</p>
+    <h3>How do I get the newest version?</h3>
+    <p>Go back to the release page using the link in this guide. The latest version always appears at the top of the list, and you can replace your old files with the new ones when an update arrives.</p>
+  </section>
+
+  <section class="card">
+    <h2>🔗 Get the Game</h2>
+    <p>Everything you need lives on the official release page. Open it, grab the current version, and you will be on the pitch in a few minutes.</p>
+    <p style="text-align:center; margin-top:22px;">
+      <a class="btn" href="https://github.com/hackerbentre/fifa09-recomp/releases">Visit this link to download the application</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>fifa09-recomp — FIFA 09 PC Port based on Xbox 360 Version. Releases are published at <a href="https://github.com/hackerbentre/fifa09-recomp/releases">github.com/hackerbentre/fifa09-recomp/releases</a>.</p>
+  </footer>
+
+</div>
+</body>
+</html>
